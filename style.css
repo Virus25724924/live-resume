@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Verdana, Geneva, sans-serif; font-size: 14px; background: #c9cbc6; color: #191919; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select { padding: 5px 10px; border: 1px solid #191919; background: #fff; cursor: pointer; }
+button.primary { background: #191919; color: #fff; }
+:focus-visible { outline: 2px dashed #191919; outline-offset: 2px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 24px; background: #fff; border-bottom: 3px double #191919; }
+.toolbar h1 { font: italic 1.6rem Georgia, serif; margin-right: auto; }
+
+.layout { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; height: calc(100vh - 66px); }
+#editor, .preview { overflow: auto; padding: 24px; }
+#editor { background: #fff; border-right: 1px solid #191919; }
+
+/* The form looks like a paper form: ruled lines, no boxes */
+fieldset { border: 0; margin-bottom: 32px; }
+legend { font: italic 1.3rem Georgia, serif; width: 100%; border-bottom: 1px solid #191919; margin-bottom: 12px; }
+.entry { margin-bottom: 14px; }
+.entry + .entry { border-top: 1px dashed #888; padding-top: 14px; }
+.field { display: block; font-size: .8rem; color: #555; margin-bottom: 10px; }
+#editor input, #editor textarea { display: block; width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid #999; background: transparent; color: #191919; font-size: 14px; resize: vertical; }
+#editor input:focus, #editor textarea:focus { border-bottom: 2px solid #191919; }
+button.remove { border: 0; padding: 0; background: none; text-decoration: underline; font-size: .8rem; color: #a12622; }
+
+/* The A4 page: 210mm x 297mm */
+#resume { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 14mm; background: #fff; color: #222; border: 1px solid #191919; font-size: 10.5pt; line-height: 1.45; overflow-wrap: anywhere; }
+#resume h2 { font-size: 24pt; line-height: 1.2; color: var(--accent); }
+#resume h3 { font-size: 12pt; color: var(--accent); border-bottom: 1px solid var(--accent); margin: 14px 0 6px; break-after: avoid; }
+.contact { font-size: 9.5pt; color: #555; }
+.contact span { display: inline-block; margin-right: 14px; }
+.item { margin-bottom: 8px; break-inside: avoid; }
+.item-head { display: flex; justify-content: space-between; gap: 12px; }
+.text { white-space: pre-line; }
+
+/* Template 2: coloured header with a left column */
+#resume.sidebar { display: grid; grid-template-columns: 58mm 1fr; grid-template-rows: auto 1fr; column-gap: 8mm; }
+.sidebar .head { grid-column: 1 / -1; background: var(--accent); color: #fff; padding: 16px 20px; }
+.sidebar .head h2, .sidebar .head .contact { color: #fff; }
+.sidebar .side { border-right: 1px solid #ddd; padding-right: 5mm; }
+.sidebar .side .item-head { display: block; }
+
+@media (max-width: 800px) {
+  .layout { display: block; height: auto; }
+  .preview { overflow-x: hidden; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { background: #fff; }
+  .toolbar, #editor, #check { display: none; }
+  .layout, .preview { display: block; height: auto; overflow: visible; padding: 0; }
+  #resume { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; zoom: 1 !important; }
+}

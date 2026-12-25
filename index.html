@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Resume Builder</h1>
+    <label>Layout
+      <select id="template">
+        <option value="classic">Classic</option>
+        <option value="sidebar">Sidebar</option>
+      </select>
+    </label>
+    <label>Font
+      <select id="font">
+        <option value="Arial, Helvetica, sans-serif">Arial</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+      </select>
+    </label>
+    <label>Accent <input type="color" id="accent" value="#1f5f8b"></label>
+    <button id="clear" type="button">Clear all</button>
+    <button id="download" type="button" class="primary">Download PDF</button>
+  </header>
+
+  <div class="layout">
+    <div id="editor">
+      <fieldset>
+        <legend>Personal details</legend>
+        <label class="field">Full name <input id="name"></label>
+        <label class="field">Headline <input id="role"></label>
+        <label class="field">Email <input id="email"></label>
+        <label class="field">Phone <input id="phone"></label>
+        <label class="field">Location <input id="location"></label>
+        <label class="field">GitHub / LinkedIn <input id="link"></label>
+        <label class="field">Summary <textarea id="summary" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Education</legend>
+        <div id="education"></div>
+        <button type="button" data-section="education">Add education</button>
+      </fieldset>
+      <fieldset>
+        <legend>Skills</legend>
+        <div id="skills"></div>
+        <button type="button" data-section="skills">Add skills</button>
+      </fieldset>
+      <fieldset>
+        <legend>Projects</legend>
+        <div id="projects"></div>
+        <button type="button" data-section="projects">Add projects</button>
+      </fieldset>
+      <fieldset>
+        <legend>Experience</legend>
+        <div id="experience"></div>
+        <button type="button" data-section="experience">Add experience</button>
+      </fieldset>
+    </div>
+    <div class="preview">
+      <article id="resume"></article>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
